@@ -177,9 +177,17 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 BOARD_AVB_ENABLE := true
 BOARD_AVB_ALGORITHM := SHA256_RSA2048
 
-# Bring-up test key. Generated with openssl and kept outside the tree
-# (work/keys/, never committed). Override VERMEER_AVB_KEY for final builds.
-VERMEER_AVB_KEY ?= /home/keiko/vermeer/work/keys/vermeer_avb_rsa2048.pem
+# Bring-up test key. Generated with openssl and never committed; the
+# workspace keeps it in work/keys/ and exposes it to the build tree through
+# the local, untracked link vermeer-local/keys -> /home/keiko/vermeer/work/keys.
+# The path must be relative to the source root: A17 fsgen creates a filegroup
+# in the key's directory and rejects paths outside the tree. Override
+# VERMEER_AVB_KEY for final builds.
+VERMEER_AVB_KEY ?= vermeer-local/keys/vermeer_avb_rsa2048.pem
+ifeq ($(wildcard $(VERMEER_AVB_KEY)),)
+$(warning vermeer: $(VERMEER_AVB_KEY) not found, signing with the AOSP AVB test key)
+VERMEER_AVB_KEY := external/avb/test/data/testkey_rsa2048.pem
+endif
 BOARD_AVB_KEY_PATH := $(VERMEER_AVB_KEY)
 BOARD_AVB_ROLLBACK_INDEX := 0
 
