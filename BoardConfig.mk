@@ -23,6 +23,13 @@ TARGET_SCREEN_DENSITY := 530
 # QCOM common board configuration (AV, display, sepolicy, ...)
 include device/qcom/common/BoardConfigQcom.mk
 
+# Build system
+# CLO core-utils' AndroidBoardCommon.mk (included by device/qcom/common for
+# every QCOM board) and AOSPA's mkdir modules in device/qcom/common/Android.bp
+# both define the vendor mount point rules (firmware_mnt, bt_firmware, dsp).
+# A17 kati treats duplicate rules as errors unless this is set.
+BUILD_BROKEN_DUP_RULES := true
+
 # Dynamic partitions and A/B
 AB_OTA_UPDATER := true
 
