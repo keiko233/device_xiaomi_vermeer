@@ -88,6 +88,19 @@ PRODUCT_SOURCE_ROOT_DIRS += \
 PRODUCT_SOURCE_ROOT_DIRS += \
     -hardware/qcom/gps/android/aidl-impl
 
+# ADB keys for bring-up (debuggable builds only; A17 drops them for user).
+# The stock vendor/build.prop sets ro.adb.secure=1 and overrides our system
+# props, so after a data wipe adb stays unauthorized until the key is
+# accepted on screen; with a broken display there would be no adb at all.
+# Bake the workstation's adb public keys into /product/etc/security/adb_keys.
+# Like the AVB key, the file is not committed: it lives in the workspace
+# keys/ directory, reached via the untracked vermeer-local/keys link (the
+# path must be relative to the source root for Soong).
+VERMEER_ADB_KEYS ?= vermeer-local/keys/adb_keys
+ifneq ($(wildcard $(VERMEER_ADB_KEYS)),)
+PRODUCT_ADB_KEYS := $(VERMEER_ADB_KEYS)
+endif
+
 # Device init stub. Stock vendor/ODM rc files provide the hardware services;
 # AOSPA-specific services will be added here as bring-up progresses.
 PRODUCT_COPY_FILES += \
