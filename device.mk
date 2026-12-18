@@ -42,9 +42,16 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.display.enable_display_extensions=1
 
-# Soong namespaces.
+# Soong namespaces. The kernel trio lives at kernel/xiaomi/sm8550* (see the
+# kernel block in BoardConfig.mk); exporting its namespaces makes the
+# techpack UAPI header modules from sm8550-modules (qti_display_kernel_headers,
+# qti_audio_kernel_uapi, qti_video_kernel_uapi, ...) visible to the kalama
+# HALs in the root namespace. qti_kernel_headers itself comes from
+# kernel-headers/ in this tree.
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    kernel/xiaomi/sm8550 \
+    kernel/xiaomi/sm8550-modules
 
 # hardware/qcom/display@vauxite-8550 (the branch calcite's kalama.xml
 # selects) still has qmaa/Android.bp importing two directories that are not
