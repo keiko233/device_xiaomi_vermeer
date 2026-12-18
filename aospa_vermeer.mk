@@ -21,9 +21,6 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_MODEL := 23113RKC6G
 PRODUCT_NAME := aospa_vermeer
 
-PRODUCT_BUILD_PROP_OVERRIDES += \
-    TARGET_PRODUCT=vermeer
-
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Boot animation
