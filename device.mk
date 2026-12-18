@@ -27,6 +27,18 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # built from vendor/xiaomi/vermeer.
 PRODUCT_BUILD_SUPER_PARTITION := false
 
+# Kernel. The kernel, DTBs, DTBO and modules are built outside the Android
+# build (workspace tools/kernel/build_kernel.sh) and boot/vendor_boot/
+# init_boot are assembled offline. device/qcom/common/dlkm/kernel-platform.mk
+# consumes a prebuilt artifact tree (Image, System.map, dtbs/dtbo.img,
+# vendor_ramdisk/, vendor_dlkm/, system_dlkm/) from KERNEL_PREBUILT_DIR and
+# sets TARGET_PREBUILT_KERNEL from it, which keeps the QCOM in-tree kernel
+# flow (device/qcom/kernelscripts/kernel_definitions.mk) disabled. The
+# artifact repo (workspace staging/device_xiaomi_vermeer-kernel) is not
+# mounted yet; when it is, it must not define qti_kernel_headers (that module
+# lives in kernel-headers/ here).
+KERNEL_PREBUILT_DIR := device/xiaomi/vermeer-kernel
+
 # Shipping API level must stay 34: >34 drops the HIDL framework components
 # (hwservicemanager, allocator, memory) that the Android 13 vendor needs.
 PRODUCT_SHIPPING_API_LEVEL := 34
