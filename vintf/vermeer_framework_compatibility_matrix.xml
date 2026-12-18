@@ -6,7 +6,8 @@
      Framework compatibility matrix fragment for vermeer with the stock
      Android 13 (target-level 7) vendor/ODM from OS4.0.2.0.XNKCNXM.
      Covers the 51 vendor/ODM HAL instances not already declared by the
-     AOSPA QCOM DFCM or the AOSP framework compatibility matrices.
+     AOSPA QCOM DFCM or the AOSP framework compatibility matrices, plus one
+     instance only present in the global OS3.0.303.0.WNKEUXM ODM.
      See docs/topics/01-vintf-fcm-analysis.md section 3.3.
 -->
 <compatibility-matrix version="1.0" type="framework">
@@ -187,6 +188,16 @@
         <version>1.0</version>
         <interface>
             <name>IMiFace</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- Only in the global OS3.0.303.0.WNKEUXM ODM (the test device), not
+         in CN OS4.0.2.0.XNKCNXM. -->
+    <hal format="hidl" optional="true">
+        <name>vendor.xiaomi.hardware.keyboardnanoapp</name>
+        <version>1.0</version>
+        <interface>
+            <name>IKeyboardNanoapp</name>
             <instance>default</instance>
         </interface>
     </hal>
