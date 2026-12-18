@@ -101,6 +101,8 @@ $(call inherit-product-if-exists, vendor/xiaomi/vermeer/vermeer-vendor.mk)
 # properties ro.boot.product.vendor.sku=kalama and
 # ro.boot.product.hardware.sku=vermeer. Do not drop or override them.
 
-# WebView must support both ABIs advertised by this device (see Android.bp).
+# WebView must support both ABIs advertised by this device (see Android.bp),
+# and the framework overlay makes that provider the default.
 PRODUCT_PACKAGES += \
+    VermeerFrameworksOverlay \
     VermeerWebView

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Priority above the AOSPA (600) and GMS (500) framework overlays. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="android.overlay.vermeer">
+
+    <overlay
+        android:isStatic="true"
+        android:priority="800"
+        android:targetPackage="android" />
+</manifest>
