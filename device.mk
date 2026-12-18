@@ -21,9 +21,11 @@ PRODUCT_VIRTUAL_AB_COW_VERSION := 2
 
 # Dynamic partitions in the stock super partition.
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-# TODO: super.img currently needs vendor/odm images from the blobs repo; use
-# PRODUCT_BUILD_SUPER_PARTITION := false for system-only bring-up if needed.
-PRODUCT_BUILD_SUPER_PARTITION := true
+# First bring-up flashes our system, system_ext and product on top of the
+# stock vendor/odm/vendor_dlkm/system_dlkm/mi_ext logical partitions, so no
+# super image is assembled. Set this back to true once vendor and odm are
+# built from vendor/xiaomi/vermeer.
+PRODUCT_BUILD_SUPER_PARTITION := false
 
 # Shipping API level must stay 34: >34 drops the HIDL framework components
 # (hwservicemanager, allocator, memory) that the Android 13 vendor needs.
