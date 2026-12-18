@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Device-specific system init stub.
+# The stock vendor/ODM init rc files provide the hardware services for the
+# first bring-up; AOSPA-specific services and permissions will be added here
+# once system boot is validated.
