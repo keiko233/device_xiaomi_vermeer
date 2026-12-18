@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The bundled Google WebView (vendor/google/gms WebViewGoogle64) ships only
+// arm64-v8a native libraries although it declares multiArch. vermeer is a
+// 64+32 device, so Android 17 rejects it as a WebView provider and Google
+// account setup fails with MissingWebViewPackageException. Reuse the AOSP
+// WebView prebuilt (external/chromium-webview), which contains both ABIs.
+android_app_import {
+    name: "VermeerWebView",
+    apk: ":webview",
+    preprocessed: true,
+    presigned: true,
+    product_specific: true,
+    overrides: [
+        "WebViewGoogle64",
+        "webview",
+    ],
+    required: [
+        "libwebviewchromium_loader",
+        "libwebviewchromium_plat_support",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
