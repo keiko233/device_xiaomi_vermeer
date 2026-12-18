@@ -63,6 +63,17 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_SOURCE_ROOT_DIRS += \
     -hardware/qcom/display/qmaa
 
+# hardware/qcom/gps@vauxite-8550 (b6e91d4, "Convert gnss AIDL makefile to
+# blueprint") defines android.hardware.gnss-aidl-{impl,service}-qti and
+# *_wearable twins with the same stem and install path. A17 emits install
+# rules for every Soong module, so kati fails with "overriding commands for
+# target .../vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so". The
+# GNSS AIDL HAL on vermeer is the stock one (odm/bin/hw and vendor/lib64/hw of
+# OS4.0.2.0) and the QTI gps component is not enabled, so keep Soong out of
+# the source HAL. Revisit if the QTI gps component is ever enabled.
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -hardware/qcom/gps/android/aidl-impl
+
 # Device init stub. Stock vendor/ODM rc files provide the hardware services;
 # AOSPA-specific services will be added here as bring-up progresses.
 PRODUCT_COPY_FILES += \
