@@ -1,0 +1,23 @@
+//
+// SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Userspace export (headers_install) of the vermeer kernel
+// (kernel_xiaomi_sm8550, Linux 5.15) for the QTI platform code that depends
+// on "qti_kernel_headers" (rmnetctl, ipacm/ipanat, libvmmem, thermal-hal,
+// oem-recovery, tinycompress, ...). Official AOSPA kalama devices get this
+// module from the generated device/qcom/kalama-kernel tree of their
+// kernel_platform build; this tree builds its kernel separately, so it ships
+// the snapshot itself.
+//
+// Headers that bionic already provides are removed from the snapshot (this
+// module's include dir precedes bionic's), except drm/, which carries the QTI
+// DRM UAPI additions. Regenerate with tools/kernel/refresh_kernel_headers.sh
+// whenever the kernel UAPI changes; SOURCE records the kernel commit.
+cc_library_headers {
+    name: "qti_kernel_headers",
+    vendor_available: true,
+    recovery_available: true,
+    export_include_dirs: ["."],
+}
