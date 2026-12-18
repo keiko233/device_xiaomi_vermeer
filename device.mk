@@ -46,6 +46,16 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+# hardware/qcom/display@vauxite-8550 (the branch calcite's kalama.xml
+# selects) still has qmaa/Android.bp importing two directories that are not
+# Soong namespaces, which A17 Soong rejects. The QMAA (headless) display stack
+# is unused here, so keep Soong out of it. Upstream fixed this on the calcite
+# display branches: AOSPA/android_hardware_qcom_display@2f6b34ed (calcite-8450)
+# and @a70fb459 (calcite-8650); drop this once vauxite-8550 or a calcite-8550
+# branch carries it.
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -hardware/qcom/display/qmaa
+
 # Device init stub. Stock vendor/ODM rc files provide the hardware services;
 # AOSPA-specific services will be added here as bring-up progresses.
 PRODUCT_COPY_FILES += \
