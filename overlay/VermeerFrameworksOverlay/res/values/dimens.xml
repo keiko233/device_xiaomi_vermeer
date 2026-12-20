@@ -12,5 +12,6 @@
 -->
 <resources>
     <!-- Physical corner radii of the panel. -->
+    <dimen name="rounded_corner_radius_top">121.0px</dimen>
     <dimen name="rounded_corner_radius_bottom">140.0px</dimen>
 </resources>
