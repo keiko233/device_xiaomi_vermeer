@@ -13,4 +13,7 @@
     <!-- Ambient light sensor present (dumpsys display reported
          mAutoBrightnessAvailable=false without this). -->
     <bool name="config_automatic_brightness_available">true</bool>
+
+    <!-- Haptics: the stock vibrator supports amplitude control. -->
+    <bool name="config_enableHapticTextHandle">true</bool>
 </resources>
