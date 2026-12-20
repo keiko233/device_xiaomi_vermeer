@@ -11,6 +11,9 @@
      Lunark :3, a8c83297e9b0 WenHao2130).
 -->
 <resources>
+    <!-- Height of the status bar (covers the 122 px punch-hole cutout). -->
+    <dimen name="status_bar_height">34.96dp</dimen>
+    <dimen name="status_bar_height_default">@dimen/status_bar_height</dimen>
     <!-- Physical corner radii of the panel. -->
     <dimen name="rounded_corner_radius_top">121.0px</dimen>
     <dimen name="rounded_corner_radius_bottom">140.0px</dimen>
