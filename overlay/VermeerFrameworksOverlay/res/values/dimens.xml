@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2006 The Android Open Source Project
+     SPDX-FileCopyrightText: 2023-2026 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     From LineageOS/android_device_xiaomi_vermeer
+     (overlay/FrameworkResOverlayVermeer: b0ed6c772cd1 Fabian Leutenegger,
+     6b03ed16ad11 Pranav-Talmale, e693901d62ea ByteWave1014 / Signed-off-by
+     Lunark :3, a8c83297e9b0 WenHao2130).
+-->
+<resources>
+    <!-- Physical corner radii of the panel. -->
+    <dimen name="rounded_corner_radius_bottom">140.0px</dimen>
+</resources>
