@@ -124,3 +124,9 @@ PRODUCT_PACKAGES += \
 # (see vibrator/Android.bp).
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.vermeer-proxy
+
+# Display: brightness/HBM configuration for the built-in panel. The framework
+# reads /product before /vendor; the stock vendor ships none.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630946738963277955.xml
+
