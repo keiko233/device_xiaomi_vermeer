@@ -120,6 +120,10 @@ PRODUCT_PACKAGES += \
     VermeerFrameworksOverlay \
     VermeerWebView
 
+# Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
+PRODUCT_PACKAGES += \
+    VermeerSettingsOverlay
+
 # Display: brightness/HBM configuration for the built-in panel. The framework
 # reads /product before /vendor; the stock vendor ships none.
 PRODUCT_COPY_FILES += \

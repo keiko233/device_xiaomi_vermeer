@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2022, 2024-2025 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     Values from LineageOS/android_device_xiaomi_vermeer@e693901d62ea
+     (ByteWave1014 / Signed-off-by Lunark :3; config_udfpsEnrollProgressBar
+     originated in sm8550-common@bfe374d546c4 by danielml) and
+     LineageOS/android_device_xiaomi_sm8550-common@2666717e2134
+     (Michael Bestas: vibration intensity levels).
+-->
+<resources>
+    <!-- UDFPS enrollment ring. Settings pads the sensor rect by this value
+         (times the display scale factor) on every side and draws the 12 dp
+         ring inside that box, so the outer edge of the ring is at
+         124 px (sensor radius) + this value from the sensor center. The
+         sensor center is at y = 2882 on the 3200 px panel, which leaves
+         318 px below it; the default 280 put the ring off the bottom edge.
+         75 ends the ring at y = 3081, above the 84 px gesture bar, and keeps
+         a gap between the ring and the sensor icon. -->
+    <integer name="config_udfpsEnrollProgressBar">75</integer>
+</resources>
