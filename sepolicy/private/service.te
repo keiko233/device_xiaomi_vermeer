@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+
+# The CLO framework (ActivityTaskSupervisor.getServicetrackerInstance) asks
+# servicemanager whether the AIDL servicetracker is declared on every activity
+# state change. The stock Android 13 vendor only has the HIDL servicetracker
+# and no label for the AIDL name, so the lookup hit default_android_service,
+# was denied and threw a SecurityException each time.
+type vermeer_servicetrackeraidl_service, service_manager_type;

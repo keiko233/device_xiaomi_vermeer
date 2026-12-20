@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+
+allow system_server vermeer_servicetrackeraidl_service:service_manager find;
