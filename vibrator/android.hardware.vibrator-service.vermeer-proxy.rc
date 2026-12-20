@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.vibrator.vermeer-proxy /system_ext/bin/hw/android.hardware.vibrator-service.vermeer-proxy
+    class hal
+    user system
+    group system

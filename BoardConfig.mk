@@ -277,6 +277,10 @@ BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/vermeer_framework_compatibility_matrix.xml
 
+# SELinux: system_ext policy for the device's own system-side services. The
+# stock vendor/ODM policy is kept; vendor types cannot be referenced here.
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+
 # Vendor shipping API level matches stock ro.board.first_api_level=33.
 BOARD_SHIPPING_API_LEVEL := 33
 

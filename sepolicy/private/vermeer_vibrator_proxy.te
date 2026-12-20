@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Registers android.hardware.vibrator.IVibrator/default and forwards it to the
+# stock ODM IVibrator/vibratorfeature service (hal_vibrator_default).
+type vermeer_vibrator_proxy, domain, coredomain;
+type vermeer_vibrator_proxy_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(vermeer_vibrator_proxy)
+binder_use(vermeer_vibrator_proxy)
+
+hal_server_domain(vermeer_vibrator_proxy, hal_vibrator)
+hal_client_domain(vermeer_vibrator_proxy, hal_vibrator)

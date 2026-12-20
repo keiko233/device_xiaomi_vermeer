@@ -119,3 +119,8 @@ $(call inherit-product-if-exists, vendor/xiaomi/vermeer/vermeer-vendor.mk)
 PRODUCT_PACKAGES += \
     VermeerFrameworksOverlay \
     VermeerWebView
+
+# Vibrator: expose the stock ODM IVibrator/vibratorfeature as IVibrator/default
+# (see vibrator/Android.bp).
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.vermeer-proxy
