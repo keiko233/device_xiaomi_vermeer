@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The panel offers 60/90/120 Hz modes. The stock ODM overlay asks for
+         144/240 Hz (HyperOS values); 0 + 120 lets the framework pick up to
+         120 Hz. -->
+    <integer name="config_defaultRefreshRate">0</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Ambient light sensor present (dumpsys display reported
+         mAutoBrightnessAvailable=false without this). -->
+    <bool name="config_automatic_brightness_available">true</bool>
+</resources>
