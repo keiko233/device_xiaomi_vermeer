@@ -28,8 +28,48 @@ TARGET_KERNEL_VERSION := 5.15
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_SCREEN_DENSITY := 530
 
-# QCOM common board configuration (AV, display, sepolicy, ...)
+# SELinux: vendor and odm stay stock for the bring-up, and the phone compiles
+# its policy at boot from the stock vendor_sepolicy.cil/odm_sepolicy.cil. The
+# QCOM vendor policy of this tree (device/qcom/sepolicy_vndr and the vendor
+# dirs of device/qcom/common/sepolicy) is never shipped, yet the build checks
+# our system_ext policy against it, and it grants the generic hal_* attributes
+# vendor-only types (hal_vibrator -> sysfs_leds, vendor_soc_id_prop), which
+# no coredomain HAL server may have. Exclude the QCOM policy here (this also
+# covers the second BoardConfigQcom.mk include from BoardConfigAOSPA.mk) and
+# re-add only its system_ext/product parts below, verbatim from
+# device/qcom/sepolicy_vndr/SEPolicy.mk and device/qcom/common/sepolicy/SEPolicy.mk.
+# The stock vendor/odm combination is checked by
+# tools/checks/split-sepolicy-compile.sh. Revert once vendor is built from
+# vendor/xiaomi/vermeer.
+TARGET_EXCLUDE_QCOM_SEPOLICY := true
+# Same for AOSPA's vendor policy (added by aospa-target.mk), which covers
+# AOSPA vendor HALs we do not ship and references the QCOM vendor types.
+BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out vendor/aospa/sepolicy/vendor,$(BOARD_VENDOR_SEPOLICY_DIRS))
+
+# QCOM common board configuration (AV, display, ...)
 include device/qcom/common/BoardConfigQcom.mk
+
+BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS := device/qcom/sepolicy/generic
+BOARD_PRODUCT_SEPOLICY_PREBUILT_DIRS := device/qcom/sepolicy/generic/product
+SYS_ATTR_PROJECT_PATH := $(TOP)/device/qcom/sepolicy/generic/public/attribute
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
+    device/qcom/sepolicy/generic/public \
+    device/qcom/sepolicy/generic/public/attribute \
+    device/qcom/common/sepolicy/common/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+    device/qcom/sepolicy/generic/private \
+    device/qcom/common/sepolicy/common/private \
+    device/qcom/common/sepolicy/generic/private
+ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/qcom/common/sepolicy/qva/vendor/test
+endif
+ifneq ($(AOSPA_BUILD),)
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+    device/qcom/common/sepolicy/aospa/private \
+    device/qcom/common/sepolicy/pixel/private
+endif
+PRODUCT_PUBLIC_SEPOLICY_DIRS += device/qcom/sepolicy/generic/product/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/qcom/sepolicy/generic/product/private
 
 # Build system
 # CLO core-utils' AndroidBoardCommon.mk (included by device/qcom/common for
