@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+# SPDX-License-Identifier: Apache-2.0
+
+# XiaomiFodBridge (system uid, system_app) looks up the stock
+# vendor.xiaomi.hardware.fingerprintextension@1.0::IXiaomiFingerprint/default.
+# The stock vendor policy already lets system_app find that hwservice and call
+# vendor_mfp-daemon; the platform side has to let it use hwservicemanager.
+hwbinder_use(system_app)

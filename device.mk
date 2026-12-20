@@ -129,3 +129,10 @@ PRODUCT_COPY_FILES += \
 # (see vibrator/Android.bp).
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.vermeer-proxy
+
+# Fingerprint (UDFPS): the stock mfp-daemon arms the touch FOD mode and the
+# panel local HBM itself, but only after the framework reports the fingerprint
+# operation through IXiaomiFingerprint.extCmd(). XiaomiFodBridge
+# (hardware/xiaomi/fodbridge) sends it from the framework's fingerprint state.
+PRODUCT_PACKAGES += \
+    XiaomiFodBridge
