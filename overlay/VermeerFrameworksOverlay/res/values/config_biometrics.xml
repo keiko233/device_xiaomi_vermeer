@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Under-display optical fingerprint sensor: center x, center y and
+         radius in pixels of the 1440x3200 panel, from the stock
+         persist.vendor.sys.fp.fod.location.X_Y=596,2758 and
+         persist.vendor.sys.fp.fod.size.width_height=248,248. With the stock
+         HIDL fingerprint HAL this also marks the sensor as UDFPS optical. -->
+    <integer-array name="config_udfps_sensor_props">
+        <item>720</item>
+        <item>2882</item>
+        <item>124</item>
+    </integer-array>
+</resources>
