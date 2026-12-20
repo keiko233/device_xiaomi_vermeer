@@ -320,6 +320,12 @@
     </integer-array>
     <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
     <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
+    <bool name="config_enableBurnInProtection">true</bool>
+    <integer name="config_burnInProtectionMaxRadius">70</integer>
+    <integer name="config_burnInProtectionMinHorizontalOffset">-15</integer>
+    <integer name="config_burnInProtectionMaxHorizontalOffset">15</integer>
+    <integer name="config_burnInProtectionMinVerticalOffset">-40</integer>
+    <integer name="config_burnInProtectionMaxVerticalOffset">40</integer>
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M -42,63 M 42,63 A 42,42 0 1,0 -42,63 A 42,42 0 1,0 42,63 Z</string>
     <string name="config_mainBuiltInDisplayCutoutRectApproximation">M 0,0 H -42 V 122 H 42 V 0 H 0 Z</string>
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
