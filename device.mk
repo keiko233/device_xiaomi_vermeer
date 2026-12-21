@@ -150,6 +150,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     VermeerApertureOverlay
 
+# DeviceAsWebcam: skip the camera request manager, cam_sync and the two
+# unnamed QCOM video nodes when looking for the UVC gadget node.
+# ro.usb.uvc.enabled stays unset: the stock HIDL USB gadget HAL (1.1) is
+# not known to handle the UVC function yet.
+PRODUCT_PACKAGES += \
+    VermeerDeviceAsWebcamOverlay
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay

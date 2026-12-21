@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- res/raw/ignored_v4l2_nodes.json is copied verbatim from
+     LineageOS/android_device_xiaomi_sm8550-common@7e02bc313144
+     (Yumi Yukimura: "sm8550-common: Setup DeviceAsWebcam",
+     overlay/DeviceAsWebcamResCommon/res/raw/ignored_v4l2_nodes.json). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.DeviceAsWebcam.overlay.vermeer">
+
+    <overlay
+        android:isStatic="true"
+        android:priority="800"
+        android:targetPackage="com.android.DeviceAsWebcam" />
+</manifest>
