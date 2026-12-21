@@ -120,6 +120,11 @@ PRODUCT_PACKAGES += \
     VermeerFrameworksOverlay \
     VermeerWebView
 
+# SystemUI: pixel pitch for the UDFPS icon, lock screen indication above the
+# sensor, notification icon counts.
+PRODUCT_PACKAGES += \
+    VermeerSystemUIOverlay
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay
