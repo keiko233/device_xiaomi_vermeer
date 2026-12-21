@@ -125,6 +125,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     VermeerSystemUIOverlay
 
+# Doze gestures (lift to check, pocket and hand wave) with the stock Xiaomi
+# pickup sensor, which reports 1 when the phone is lifted and 2 when it is
+# put down, and the proximity sensor.
+PRODUCT_PACKAGES += \
+    ParanoidDoze
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.sensor.pickup=xiaomi.sensor.pickup \
+    ro.sensor.pickup.lower.value=2 \
+    ro.sensor.proximity=true
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay
