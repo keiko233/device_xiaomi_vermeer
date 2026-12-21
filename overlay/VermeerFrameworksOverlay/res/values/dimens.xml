@@ -17,4 +17,9 @@
     <!-- Physical corner radii of the panel. -->
     <dimen name="rounded_corner_radius_top">121.0px</dimen>
     <dimen name="rounded_corner_radius_bottom">140.0px</dimen>
+    <!-- Keep status bar, keyguard and QS header content clear of the
+         rounded corners. The stock ODM overlay sets 0dp; 81 px is the stock
+         HyperOS value (product DevicesOverlay, com.miui.systemui). SystemUI
+         reads this through its own rounded_corner_content_padding. -->
+    <dimen name="rounded_corner_content_padding">81px</dimen>
 </resources>
