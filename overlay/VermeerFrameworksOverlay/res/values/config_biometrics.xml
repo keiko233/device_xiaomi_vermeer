@@ -14,4 +14,15 @@
         <item>2882</item>
         <item>124</item>
     </integer-array>
+
+    <!-- Screen-off fingerprint unlock. With the screen off, XiaomiFodBridge
+         (hardware/xiaomi/fodbridge) wakes the display on the first acquired
+         message of the lock screen authentication; the stock sensor HAL has
+         no one-shot "UDFPS long press" doze sensor, so
+         config_dozeUdfpsLongPressSensorType stays empty and SystemUI's own
+         doze path stays off. These two values make Settings offer the AOSP
+         "screen-off fingerprint unlock" switch (on by default), which the
+         bridge honours. -->
+    <bool name="config_screen_off_udfps_enabled">true</bool>
+    <bool name="config_screen_off_udfps_default_on">true</bool>
 </resources>
