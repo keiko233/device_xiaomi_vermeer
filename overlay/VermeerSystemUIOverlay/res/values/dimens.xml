@@ -15,4 +15,10 @@
          UDFPS icon size, so the lock screen showed the sensor circle
          without the fingerprint glyph. -->
     <item name="pixel_pitch" format="float" type="dimen">48.2</item>
+
+    <!-- Lift the lock screen indication (charging, "use fingerprint" hints)
+         above the low-mounted UDFPS sensor (top edge at y = 2758, 442 px
+         from the bottom). The default 32 dp drew the text across the
+         sensor circle. -->
+    <dimen name="keyguard_indication_margin_bottom">500px</dimen>
 </resources>
