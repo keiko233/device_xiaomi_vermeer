@@ -16,4 +16,29 @@
     <!-- The panel has a low-power doze mode: use Display.STATE_DOZE for
          AOD and pulses instead of keeping the display fully on. -->
     <bool name="doze_display_state_supported">true</bool>
+
+    <!-- Stock "Aod Wakeup" sensor (xiaomi.sensor.aod, 33171029) reports the
+         ambient level while the display dozes. -->
+    <string name="doze_brightness_sensor_type" translatable="false">xiaomi.sensor.aod</string>
+
+    <!-- Sensor value to doze brightness (0-255); -1 keeps the current one.
+         3 = very dark, 4 = bright, 5 = dark environment. -->
+    <integer-array name="config_doze_brightness_sensor_to_brightness">
+        <item>-1</item>
+        <item>-1</item>
+        <item>-1</item>
+        <item>1</item>
+        <item>18</item>
+        <item>2</item>
+    </integer-array>
+
+    <!-- Sensor value to AOD scrim opacity (0 transparent .. 255 opaque). -->
+    <integer-array name="config_doze_brightness_sensor_to_scrim_opacity">
+        <item>-1</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+    </integer-array>
 </resources>
