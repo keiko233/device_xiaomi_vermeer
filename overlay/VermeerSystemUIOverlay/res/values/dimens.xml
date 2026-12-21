@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2023-2025 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     Values from LineageOS/android_device_xiaomi_vermeer@e693901d62ea
+     (ByteWave1014 / Signed-off-by Lunark :3, overlay/SystemUIOverlayVermeer;
+     originated in sm8550-common@acfb74c6012f by Davide Garberi and
+     @2e7a957f59e1 by Beverly).
+-->
+<resources>
+    <!-- Physical pixel pitch in microns: 6.67" 1440x3200 panel, 526 ppi.
+         The default -1 makes UdfpsOverlayInteractor compute a negative
+         UDFPS icon size, so the lock screen showed the sensor circle
+         without the fingerprint glyph. -->
+    <item name="pixel_pitch" format="float" type="dimen">48.2</item>
+</resources>
