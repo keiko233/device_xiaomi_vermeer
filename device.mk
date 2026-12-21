@@ -141,6 +141,10 @@ PRODUCT_PACKAGES += \
     VermeerSettingsProviderOverlay \
     VermeerWifiOverlay
 
+# NFC: secure NFC for the vermeer SKU.
+PRODUCT_PACKAGES += \
+    VermeerNfcOverlay
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay
