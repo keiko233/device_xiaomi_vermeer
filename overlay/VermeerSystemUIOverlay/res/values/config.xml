@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2023 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     Doze values from LineageOS/android_device_xiaomi_sm8550-common
+     @a6336ed00265 (danielml: "socrates: Initial system overlays",
+     SystemUIOverlayCommon) and LineageOS/android_device_xiaomi_vermeer
+     @b21df1bf0929 (TheScarastic: "vermeer: overlay: Add support for doze
+     auto brightness", SettingsOverlayVermeer). LineageOS places the doze
+     brightness sensor values in its Settings overlay, where SystemUI never
+     reads them; they are SystemUI resources.
+-->
+<resources>
+    <!-- The panel has a low-power doze mode: use Display.STATE_DOZE for
+         AOD and pulses instead of keeping the display fully on. -->
+    <bool name="doze_display_state_supported">true</bool>
+</resources>

@@ -27,6 +27,14 @@
          available; both were "Not available" in color_display. -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 
+    <!-- Ambient display. AOSP leaves the doze component empty, so there
+         was no AOD and no notification pulse even though the stock ODM
+         overlay declares config_dozeAlwaysOnDisplayAvailable. AOD stays off
+         by default (ODM config_dozeAlwaysOnEnabled=false). The doze
+         brightness is from LineageOS sm8550-common. -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <integer name="config_screenBrightnessDoze">17</integer>
+
     <!-- Haptics: the stock vibrator supports amplitude control. -->
     <bool name="config_enableHapticTextHandle">true</bool>
 </resources>
