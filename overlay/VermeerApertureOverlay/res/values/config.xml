@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2022-2023 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     Based on LineageOS/android_device_xiaomi_vermeer
+     (overlay/ApertureResVermeer: 84eeb9276057 LuK1337, b940f2b6d0ae Arian,
+     66fd9ef697e0 Tadi), re-checked against the stock OS3.0.303 global camera provider
+     (dumpsys media.camera, 10 devices):
+
+       0  back,  logical (physical 2+3), 4096x3072, zoom 0.6-10x
+       1  front, 2304x1728
+       2  back,  ultra wide, 1.65 mm
+       3  back,  wide, 5.84 mm (physical part of 0)
+       4  back,  macro, 1600x1200
+       5  back,  logical (2+3), duplicate of 0
+       6  back,  logical (3+2), Xiaomi logical type 7
+       7  front, Xiaomi logical type 7, duplicate of 1
+       8  front, 12000x9000 placeholder without focal length
+       9  front, 12000x9000 placeholder without focal length
+-->
+<resources>
+    <!-- Expose the camera selector; the logical back camera 0 covers the
+         ultra wide lens through its 0.6x zoom ratio. -->
+    <bool name="config_enableAuxCameras">true</bool>
+
+    <!-- Everything except the logical back camera and the front camera:
+         physical parts of 0, logical duplicates and placeholders. The macro
+         camera (4) would be ignored anyway, because a logical zoom ratio
+         is configured for camera 0 (see config_logicalZoomRatios). -->
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+    </string-array>
+</resources>

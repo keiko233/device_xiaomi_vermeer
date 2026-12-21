@@ -145,6 +145,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     VermeerNfcOverlay
 
+# Camera app (Aperture, from AOSPA): lens and video configuration for the
+# stock camera provider.
+PRODUCT_PACKAGES += \
+    VermeerApertureOverlay
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay
