@@ -14,6 +14,13 @@
     <!-- Default hotspot SSID. -->
     <string name="wifi_tether_configure_ssid_default" translatable="false">POCO F6 Pro</string>
 
-    <!-- SoftAP: the WCN7851 (kiwi) driver does 802.11ac. -->
+    <!-- SoftAP: the WCN7851 (kiwi) driver does WPA3-SAE and 802.11ac. -->
+    <bool name="config_wifi_softap_sae_supported" translatable="false">true</bool>
     <bool name="config_wifi_softap_ieee80211ac_supported" translatable="false">true</bool>
+
+    <!-- Keep the configured SoftAP band as is (LineageOS common). -->
+    <bool name="config_wifiSoftapAutoAppendLowerBandsToBandConfigurationEnabled" translatable="false">false</bool>
+
+    <!-- No roaming between linked networks (LineageOS common). -->
+    <bool name="config_wifiEnableLinkedNetworkRoaming" translatable="false">false</bool>
 </resources>
