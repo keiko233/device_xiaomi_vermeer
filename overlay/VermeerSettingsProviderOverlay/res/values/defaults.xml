@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     From LineageOS/android_device_xiaomi_vermeer@2487ddfc8f10
+     (ByteWave1014 / Signed-off-by Lunark :3: "vermeer: Set Settings
+     DEVICE.variant", overlay/SettingsProviderResVermeer/res-POCO).
+-->
+<resources>
+    <!-- Default Settings.Global.DEVICE_NAME (About phone > Device name,
+         Bluetooth and hotspot names). The default "%1$s" would show the
+         model number 23113RKC6G. -->
+    <string name="def_device_name_simple" translatable="false">POCO F6 Pro</string>
+</resources>

@@ -136,6 +136,10 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.sensor.pickup.lower.value=2 \
     ro.sensor.proximity=true
 
+# POCO F6 Pro branding: default device name and hotspot SSID.
+PRODUCT_PACKAGES += \
+    VermeerSettingsProviderOverlay \
+
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
     VermeerSettingsOverlay
