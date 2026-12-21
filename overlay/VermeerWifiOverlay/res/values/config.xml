@@ -13,4 +13,7 @@
 <resources>
     <!-- Default hotspot SSID. -->
     <string name="wifi_tether_configure_ssid_default" translatable="false">POCO F6 Pro</string>
+
+    <!-- SoftAP: the WCN7851 (kiwi) driver does 802.11ac. -->
+    <bool name="config_wifi_softap_ieee80211ac_supported" translatable="false">true</bool>
 </resources>
