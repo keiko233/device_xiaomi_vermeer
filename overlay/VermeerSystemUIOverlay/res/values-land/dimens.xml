@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2023 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     From LineageOS/android_device_xiaomi_vermeer@b0ed6c772cd1
+     (Fabian Leutenegger: "vermeer: Add statusbar/corner configs",
+     overlay/SystemUIOverlayVermeer).
+-->
+<resources>
+    <!-- Center the icons in the 32 dp landscape status bar. -->
+    <dimen name="status_bar_padding_top">1dp</dimen>
+</resources>
