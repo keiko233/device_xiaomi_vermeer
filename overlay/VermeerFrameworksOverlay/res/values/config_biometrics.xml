@@ -16,7 +16,7 @@
     </integer-array>
 
     <!-- Screen-off fingerprint unlock. With the screen off, XiaomiFodBridge
-         (hardware/xiaomi/fodbridge) wakes the display on the first acquired
+         (device/xiaomi/vermeer/hardware/fodbridge) wakes the display on the first acquired
          message of the lock screen authentication; the stock sensor HAL has
          no one-shot "UDFPS long press" doze sensor, so
          config_dozeUdfpsLongPressSensorType stays empty and SystemUI's own

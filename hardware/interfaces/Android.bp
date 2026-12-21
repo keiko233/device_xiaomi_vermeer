@@ -12,5 +12,5 @@
 // system-side clients of the stock (prebuilt) vendor services.
 hidl_package_root {
     name: "vendor.xiaomi",
-    path: "hardware/xiaomi/interfaces/xiaomi",
+    path: "device/xiaomi/vermeer/hardware/interfaces/xiaomi",
 }

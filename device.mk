@@ -174,6 +174,6 @@ PRODUCT_PACKAGES += \
 # Fingerprint (UDFPS): the stock mfp-daemon arms the touch FOD mode and the
 # panel local HBM itself, but only after the framework reports the fingerprint
 # operation through IXiaomiFingerprint.extCmd(). XiaomiFodBridge
-# (hardware/xiaomi/fodbridge) sends it from the framework's fingerprint state.
+# (device/xiaomi/vermeer/hardware/fodbridge) sends it from the framework's fingerprint state.
 PRODUCT_PACKAGES += \
     XiaomiFodBridge
