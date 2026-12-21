@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: 2026 The vermeer bring-up authors
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "XiaomiFodBridge",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    static_libs: [
+        "vendor.xiaomi.hardware.fingerprintextension-V1.0-java",
+    ],
+    optimize: {
+        enabled: false,
+    },
+}

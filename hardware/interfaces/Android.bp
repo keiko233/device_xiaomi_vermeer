@@ -1,0 +1,16 @@
+//
+// SPDX-FileCopyrightText: 2019-2025 The LineageOS Project
+// SPDX-FileCopyrightText: 2026 The vermeer bring-up authors
+// SPDX-License-Identifier: Apache-2.0
+//
+// Based on LineageOS/android_hardware_xiaomi interfaces/Android.bp
+// (e8d045dd0a51 Pierre-Hugues Husson, 6521d3443373 & 1bb66f6898a4 Bruno
+// Martins, 3a4813d67bc8 Arian).
+//
+
+// Only the vendor.xiaomi package root: its HIDL interfaces are used by
+// system-side clients of the stock (prebuilt) vendor services.
+hidl_package_root {
+    name: "vendor.xiaomi",
+    path: "hardware/xiaomi/interfaces/xiaomi",
+}
