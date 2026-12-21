@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2018, 2025 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
+     SPDX-License-Identifier: Apache-2.0
+
+     From LineageOS/android_device_xiaomi_vermeer@22636e3ec261
+     (ByteWave1014 / Signed-off-by Lunark :3, overlay/WifiResVermeer/res-POCO)
+     and LineageOS/android_device_xiaomi_sm8550-common (e2f7f561b430 lolipuru,
+     7094e850dd85 Purushottam Kushwaha, overlay/WifiOverlayCommon). Only the
+     values the stock vendor kalama overlays do not already set.
+-->
+<resources>
+    <!-- Default hotspot SSID. -->
+    <string name="wifi_tether_configure_ssid_default" translatable="false">POCO F6 Pro</string>
+</resources>

@@ -139,6 +139,7 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 # POCO F6 Pro branding: default device name and hotspot SSID.
 PRODUCT_PACKAGES += \
     VermeerSettingsProviderOverlay \
+    VermeerWifiOverlay
 
 # Settings: UDFPS enrollment ring that fits below the low-mounted sensor.
 PRODUCT_PACKAGES += \
