@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+     SPDX-FileCopyrightText: 2019, 2023 The LineageOS Project
      SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
      SPDX-License-Identifier: Apache-2.0
+
+     Color transform / doze values from
+     LineageOS/android_device_xiaomi_sm8550-common@a6336ed00265 (danielml:
+     "socrates: Initial system overlays"); haptic text handle from
+     fe35c53ea9fc (Michael Wright: "sm8550-common: overlay: Enable haptic
+     text cursor").
 -->
 <resources>
     <!-- The panel offers 60/90/120 Hz modes. The stock ODM overlay asks for
@@ -13,6 +20,12 @@
     <!-- Ambient light sensor present (dumpsys display reported
          mAutoBrightnessAvailable=false without this). -->
     <bool name="config_automatic_brightness_available">true</bool>
+
+    <!-- The stock QTI composer applies color matrices in hardware
+         (SurfaceFlinger reports wide color and per-display color
+         transforms). This also makes Night Light and Reduce Bright Colors
+         available; both were "Not available" in color_display. -->
+    <bool name="config_setColorTransformAccelerated">true</bool>
 
     <!-- Haptics: the stock vibrator supports amplitude control. -->
     <bool name="config_enableHapticTextHandle">true</bool>
