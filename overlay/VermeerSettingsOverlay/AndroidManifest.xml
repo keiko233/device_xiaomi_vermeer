@@ -3,7 +3,12 @@
      SPDX-FileCopyrightText: 2026 AOSPA vermeer device tree authors
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Priority above the AOSPA Settings overlay (600). -->
+<!-- Priority above the AOSPA Settings overlay (600). The POCO regulatory
+     labels (copied verbatim from
+     LineageOS/android_device_xiaomi_vermeer@e693901d62ea, ByteWave1014 /
+     Signed-off-by Lunark :3, overlay/SettingsOverlayVermeerPOCO) are
+     unconditional: the test unit reports ro.boot.hwc=CN although it is a
+     global POCO F6 Pro, so the LineageOS hwc=GL gate would hide them. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.settings.overlay.vermeer">
 

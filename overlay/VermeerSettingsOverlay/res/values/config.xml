@@ -20,4 +20,9 @@
          75 ends the ring at y = 3081, above the 84 px gesture bar, and keeps
          a gap between the ring and the sensor icon. -->
     <integer name="config_udfpsEnrollProgressBar">75</integer>
+
+    <!-- About phone > Regulatory labels: POCO F6 Pro (global) marks in
+         res/drawable*/regulatory_info.png, from LineageOS
+         SettingsOverlayVermeerPOCO. -->
+    <bool name="config_show_regulatory_info">true</bool>
 </resources>
